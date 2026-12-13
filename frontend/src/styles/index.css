@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/dm-sans";
+
+/* "Stub" design system tokens. Tailwind turns each --color-* into bg-*, text-*, border-* utilities. */
+@theme {
+  --color-cream: #fbf6ee;
+  --color-paper: #fffdf8;
+  --color-ink: #1b1a17;
+  --color-ink-soft: #5b574e;
+  --color-vermilion: #e4572e;
+  --color-vermilion-600: #c8431f; /* deeper shade: white text on it passes WCAG AA (#E4572E does not) */
+  --color-vermilion-700: #a83616;
+  --color-forest: #1f4d3f;
+  --color-mustard: #f2b134;
+  --color-line: #d4c5a6; /* perforation + input borders */
+  --color-edge: #e8dcc4; /* card edge and the "paper thickness" under cards */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+body { min-height: 100vh; }
+
+/* One clear, consistent keyboard focus ring everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-forest);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@keyframes confetti-fall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); opacity: 0.9; }
+}
+.confetti-piece { animation: confetti-fall var(--dur) cubic-bezier(.25,.6,.4,1) var(--delay) forwards; }
+
+@keyframes stamp-in {
+  0% { transform: rotate(-8deg) scale(1.5); opacity: 0; }
+  100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .confetti-piece { display: none; }
+}

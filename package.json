@@ -1,0 +1,22 @@
+{
+  "name": "stub-ticketing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stub: event ticket booking system (TDD kata). Express + Prisma backend, React + Tailwind frontend.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "test:cov": "npm --prefix backend run test:cov && npm --prefix frontend run test:cov",
+    "test:pg": "npm --prefix backend run test:pg",
+    "build": "npm --prefix frontend run build && npm --prefix backend run build",
+    "start": "npm run build && cross-env STATIC_DIR=../frontend/dist npm --prefix backend start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5",
+    "cross-env": "^7.0.3"
+  }
+}
